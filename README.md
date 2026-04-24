@@ -1,18 +1,23 @@
-# MasaMaster (Light Edition)
+# MasaTrade (Financial Edition)
 
-Professional Masaniello money management system for structured betting and investment strategies. Built with React, TypeScript, and Tailwind CSS.
+Professional algorithmic position sizing system based on the Masaniello progression, optimized for trading and investment strategies.
 
-![MasaMaster Dashboard](https://images.unsplash.com/photo-1611974714851-eb6051616803?q=80&w=2070&auto=format&fit=crop)
+![MasaTrade Dashboard](https://images.unsplash.com/photo-1611974714851-eb6051616803?q=80&w=2070&auto=format&fit=crop)
 
 ## Features
 
-- **Masaniello Algorithm**: Advanced probabilistic bankroll management.
-- **Light Theme**: Clean, modern, and high-contrast UI using Tailwind CSS.
-- **Mobile First**: Fully responsive design with adaptive views for desktop and mobile.
-- **Real-time Analytics**: Live calculation of yields, stakes, and progression status.
-- **Interactive Charts**: Visualize your capital flow with Recharts.
-- **History Tracking**: Comprehensive activity log with undo capabilities.
-- **Browser Persistence**: Automatic local storage saving of your current session.
+- **Trading Algorithm**: Advanced Masaniello-based position sizing to manage risk and targets.
+- **Financial UI**: Clean, high-contrast interface designed for professional environments.
+- **Equity Curve Visualization**: Real-time tracking of portfolio progression and net ROI.
+- **Risk Management**: Dynamic recalculation of trade sizes based on successful capture rate.
+- **Trade Logging**: Detailed execution logs with mobile-optimized views.
+
+## How to Use for Trading
+
+1. **Strategy Specs**: Define your starting capital and your average profit target (multiplier).
+2. **Execution Plan**: Set the number of trades in your series and how many you expect to close in profit.
+3. **Dynamic Sizing**: The app provides the exact position size (stake) for each trade.
+4. **Track ROI**: See your portfolio growth and equity curve update in real-time as you record results.
 
 ## Getting Started
 

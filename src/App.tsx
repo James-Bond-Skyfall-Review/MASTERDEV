@@ -15,11 +15,15 @@ import {
   CheckCircle2,
   XCircle,
   Wallet,
-  Target,
+  Target as TargetIcon,
   BarChart3,
   Undo2,
   Trophy,
-  Skull
+  Skull,
+  LineChart as LineChartIcon,
+  BadgeDollarSign,
+  Briefcase,
+  CandlestickChart
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -132,12 +136,12 @@ export default function App() {
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3" onClick={() => !setupMode && setShowConfirmReset(true)}>
-            <div className="bg-blue-600 p-2 rounded-xl shadow-lg shadow-blue-200 cursor-pointer">
+            <div className="bg-emerald-600 p-2 rounded-xl shadow-lg shadow-emerald-200 cursor-pointer">
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
             <div className="cursor-pointer">
-              <h1 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-none">MasaMaster</h1>
-              <p className="text-[10px] uppercase tracking-widest font-black text-slate-400 mt-1 hidden sm:block">Light Edition</p>
+              <h1 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-none">MasaTrade</h1>
+              <p className="text-[10px] uppercase tracking-widest font-black text-slate-400 mt-1 hidden sm:block">Financial Edition</p>
             </div>
           </div>
           
@@ -182,12 +186,17 @@ export default function App() {
 
 // --- Setup View ---
 
-function SetupView({ onStart, initialValues }: { onStart: (config: MasanielloState) => void; initialValues: MasanielloState | null }) {
+interface SetupViewProps {
+  onStart: (config: MasanielloState) => void;
+  initialValues: MasanielloState | null;
+}
+
+const SetupView: React.FC<SetupViewProps> = ({ onStart, initialValues }) => {
   const [form, setForm] = useState({
-    initialCapital: initialValues?.initialCapital || 100,
-    totalEvents: initialValues?.totalEvents || 20,
-    expectedWins: initialValues?.expectedWins || 15,
-    odds: initialValues?.odds || 2.0
+    initialCapital: initialValues?.initialCapital || 1000,
+    totalEvents: initialValues?.totalEvents || 10,
+    expectedWins: initialValues?.expectedWins || 6,
+    odds: initialValues?.odds || 1.5
   });
 
   const [error, setError] = useState<string | null>(null);
@@ -199,7 +208,7 @@ function SetupView({ onStart, initialValues }: { onStart: (config: MasanielloSta
 
   const handleSubmit = () => {
     if (form.expectedWins > form.totalEvents) {
-      setError("Expected wins cannot exceed total events.");
+      setError("Target successes cannot exceed total trades.");
       return;
     }
     if (form.expectedWins <= 0 || form.totalEvents <= 0 || form.initialCapital <= 0 || form.odds < 0) {
@@ -219,34 +228,34 @@ function SetupView({ onStart, initialValues }: { onStart: (config: MasanielloSta
       className="max-w-xl mx-auto space-y-6"
     >
       <div className="text-center space-y-2 mb-8">
-        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Setup Your Strategy</h2>
-        <p className="text-slate-500 font-medium">Define your goals and let the algorithm handle the risk.</p>
+        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Portfolio Strategy</h2>
+        <p className="text-slate-500 font-medium">Algorithmic position sizing for consistent growth.</p>
       </div>
 
       <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-8 space-y-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
           <InputGroup 
-            label="Initial Bankroll" 
+            label="Investment Capital" 
             icon={Wallet} 
             value={form.initialCapital} 
             onChange={v => setForm(f => ({ ...f, initialCapital: Number(v) }))}
           />
           <InputGroup 
-            label="Event Odds" 
-            icon={Settings2} 
+            label="Profit Multiplier" 
+            icon={CandlestickChart} 
             step="0.01"
             value={form.odds} 
             onChange={v => setForm(f => ({ ...f, odds: Number(v) }))}
           />
           <InputGroup 
-            label="Total Events" 
+            label="Trade Count" 
             icon={History} 
             value={form.totalEvents} 
             onChange={v => setForm(f => ({ ...f, totalEvents: Number(v) }))}
           />
           <InputGroup 
-            label="Expected Wins" 
-            icon={Target} 
+            label="Target Successes" 
+            icon={TargetIcon} 
             value={form.expectedWins} 
             onChange={v => setForm(f => ({ ...f, expectedWins: Number(v) }))}
           />
@@ -259,24 +268,24 @@ function SetupView({ onStart, initialValues }: { onStart: (config: MasanielloSta
           </div>
         )}
 
-        <div className="bg-slate-50 rounded-2xl p-4 sm:p-6 border border-slate-100 flex flex-col items-center text-center">
-          <p className="text-[10px] uppercase tracking-widest font-black text-slate-400 mb-2">Projected Result</p>
-          <div className="text-3xl sm:text-4xl font-black text-blue-600 tabular-nums leading-none">
-            €{target.toFixed(2)}
+        <div className="bg-emerald-50 rounded-2xl p-4 sm:p-6 border border-emerald-100 flex flex-col items-center text-center">
+          <p className="text-[10px] uppercase tracking-widest font-black text-emerald-600 mb-2">Strategy Target</p>
+          <div className="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums leading-none">
+            ${target.toFixed(2)}
           </div>
           <div className={cn(
             "mt-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wide",
-            yieldPct > 0 ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"
+            yieldPct > 0 ? "bg-emerald-200 text-emerald-800" : "bg-slate-200 text-slate-600"
           )}>
-            {yieldPct > 0 ? "+" : ""}{yieldPct.toFixed(1)}% RETURN
+            {yieldPct > 0 ? "+" : ""}{yieldPct.toFixed(1)}% ROI FORECAST
           </div>
         </div>
 
         <button 
           onClick={handleSubmit}
-          className="w-full bg-slate-900 hover:bg-blue-600 text-white font-black py-5 rounded-2xl transition-all shadow-xl shadow-slate-200 active:scale-[0.98] flex items-center justify-center gap-3"
+          className="w-full bg-slate-900 hover:bg-emerald-600 text-white font-black py-5 rounded-2xl transition-all shadow-xl shadow-slate-200 active:scale-[0.98] flex items-center justify-center gap-3"
         >
-          Generate Progression
+          Initialize Trading Plan
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
@@ -286,11 +295,13 @@ function SetupView({ onStart, initialValues }: { onStart: (config: MasanielloSta
 
 // --- Dashboard ---
 
-function Dashboard({ state, setState, onReset }: { 
-  state: MasanielloState; 
+interface DashboardProps {
+  state: MasanielloState;
   setState: React.Dispatch<React.SetStateAction<MasanielloState | null>>;
   onReset: () => void;
-}) {
+}
+
+const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
   const { initialCapital, totalEvents, expectedWins, odds, history } = state;
 
   const derived = useMemo(() => {
@@ -364,26 +375,26 @@ function Dashboard({ state, setState, onReset }: {
       <div className="lg:col-span-4 space-y-6">
         <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 overflow-hidden relative">
           <div className="absolute top-0 right-0 p-4 opacity-5">
-            <Target className="w-24 h-24 stroke-slate-900" />
+            <TargetIcon className="w-24 h-24 stroke-slate-900" />
           </div>
 
           <div className="relative space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="text-sm font-black uppercase text-slate-400 tracking-tighter">Current Stake</h3>
-              <div className="px-2 py-1 bg-slate-100 rounded-lg text-[10px] font-black text-slate-500">
-                FIXED ODDS {odds.toFixed(2)}
+              <h3 className="text-sm font-black uppercase text-slate-400 tracking-tighter">Position Size</h3>
+              <div className="px-2 py-1 bg-emerald-50 rounded-lg text-[10px] font-black text-emerald-700 border border-emerald-100">
+                MULTIPLIER {odds.toFixed(2)}x
               </div>
             </div>
 
             <div className="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100">
               <span className="text-5xl font-black text-slate-900 tabular-nums">
-                {isComplete ? (nextStake === 0 ? "DONE" : "OUT") : `€${nextStake.toFixed(2)}`}
+                {isComplete ? (nextStake === 0 ? "GOAL" : "STOP") : `$${nextStake.toFixed(2)}`}
               </span>
             </div>
 
             {!isComplete ? (
               <div className="grid grid-cols-2 gap-4">
-                <ActionButton label="WIN" color="emerald" icon={CheckCircle2} onClick={() => update('W')} />
+                <ActionButton label="PROFIT" color="emerald" icon={Plus} onClick={() => update('W')} />
                 <ActionButton label="LOSS" color="rose" icon={XCircle} onClick={() => update('L')} />
               </div>
             ) : (
@@ -391,21 +402,21 @@ function Dashboard({ state, setState, onReset }: {
                 "p-4 rounded-2xl flex flex-col items-center text-center space-y-2",
                 nextStake === 0 ? "bg-emerald-50 text-emerald-700 border border-emerald-100" : "bg-rose-50 text-rose-700 border border-rose-100"
               )}>
-                {nextStake === 0 ? <Trophy className="w-8 h-8" /> : <Skull className="w-8 h-8" />}
+                {nextStake === 0 ? <TrendingUp className="w-8 h-8" /> : <Skull className="w-8 h-8" />}
                 <p className="text-sm font-black">
-                  {nextStake === 0 ? "GOAL ACHIEVED" : "SERIES EXHAUSTED"}
+                  {nextStake === 0 ? "PLAN COMPLETED" : "STOP LOSS TRIGGERED"}
                 </p>
                 <button 
                   onClick={onReset}
                   className="w-full mt-2 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-slate-200"
                 >
-                  Start New Session
+                  New Strategy
                 </button>
                 <button 
                   onClick={undo}
                   className="mt-2 text-xs font-bold text-slate-400 hover:text-slate-600 underline"
                 >
-                  Edit last entry
+                  Correct last trade
                 </button>
               </div>
             )}
@@ -416,24 +427,24 @@ function Dashboard({ state, setState, onReset }: {
                 className="w-full text-center py-2 text-xs font-bold text-slate-400 hover:text-slate-900 transition-colors uppercase tracking-widest flex justify-center items-center gap-2"
               >
                 <Undo2 className="w-3.5 h-3.5" />
-                Undo Entry
+                Undo Last Trade
               </button>
             )}
           </div>
         </div>
 
         <div className="bg-white rounded-3xl border border-slate-200 p-6 space-y-4">
-          <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Configuration</h4>
+          <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest">Plan Specs</h4>
           <div className="space-y-2.5">
-            <StatRow label="Event Progress" value={`${history.length} / ${totalEvents}`} />
-            <StatRow label="Wins Captured" value={`${derived.wins} / ${expectedWins}`} />
-            <StatRow label="Wins Needed" value={Math.max(0, expectedWins - derived.wins)} />
+            <StatRow label="Trade Execution" value={`${history.length} / ${totalEvents}`} />
+            <StatRow label="Successes" value={`${derived.wins} / ${expectedWins}`} />
+            <StatRow label="Remaining Target" value={Math.max(0, expectedWins - derived.wins)} />
             <div className="pt-2">
               <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                 <motion.div 
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
-                  className="h-full bg-blue-600 rounded-full"
+                  className="h-full bg-emerald-500 rounded-full"
                 />
               </div>
             </div>
@@ -445,15 +456,15 @@ function Dashboard({ state, setState, onReset }: {
       <div className="lg:col-span-8 space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <BentoStat 
-            label="Available Funds" 
-            value={`€${derived.currentBankroll.toFixed(2)}`} 
-            sub={`Goal: €${targetValue.toFixed(2)}`}
-            icon={Wallet} 
+            label="Current Portfolio" 
+            value={`$${derived.currentBankroll.toFixed(2)}`} 
+            sub={`Goal: $${targetValue.toFixed(2)}`}
+            icon={Briefcase} 
           />
           <BentoStat 
-            label="Profit / Loss" 
-            value={`€${(derived.currentBankroll - initialCapital).toFixed(2)}`} 
-            sub={`Yield: ${(((derived.currentBankroll/initialCapital)-1)*100).toFixed(1)}%`}
+            label="Portfolio Change" 
+            value={`$${(derived.currentBankroll - initialCapital).toFixed(2)}`} 
+            sub={`Net ROI: ${(((derived.currentBankroll/initialCapital)-1)*100).toFixed(1)}%`}
             icon={BarChart3}
             trend={derived.currentBankroll >= initialCapital ? 'up' : 'down'}
           />
@@ -461,10 +472,10 @@ function Dashboard({ state, setState, onReset }: {
 
         <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
           <div className="flex justify-between items-center mb-8">
-            <h3 className="text-lg font-black tracking-tight text-slate-900">Capital Flow</h3>
+            <h3 className="text-lg font-black tracking-tight text-slate-900">Capital Progression</h3>
             <div className="flex gap-4">
               <span className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" /> Progression
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Account Curve
               </span>
             </div>
           </div>
@@ -473,8 +484,8 @@ function Dashboard({ state, setState, onReset }: {
               <AreaChart data={chartData}>
                 <defs>
                   <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.1}/>
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.1}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="#f1f5f9" />
@@ -487,7 +498,7 @@ function Dashboard({ state, setState, onReset }: {
                   fontWeight="bold"
                   axisLine={false}
                   tickLine={false}
-                  tickFormatter={v => `€${Math.round(v)}`}
+                  tickFormatter={v => `$${Math.round(v)}`}
                 />
                 <Tooltip 
                   cursor={{ stroke: '#cbd5e1', strokeWidth: 1 }}
@@ -495,8 +506,8 @@ function Dashboard({ state, setState, onReset }: {
                     if (active && payload && payload.length) {
                       return (
                         <div className="bg-white border border-slate-200 shadow-xl rounded-xl p-3">
-                          <p className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Balance @ Event {payload[0].payload.x}</p>
-                          <p className="text-lg font-black text-slate-900">€{Number(payload[0].value).toFixed(2)}</p>
+                          <p className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Equity @ Trade {payload[0].payload.x}</p>
+                          <p className="text-lg font-black text-slate-900">${Number(payload[0].value).toFixed(2)}</p>
                         </div>
                       );
                     }
@@ -506,7 +517,7 @@ function Dashboard({ state, setState, onReset }: {
                 <Area 
                   type="monotone" 
                   dataKey="b" 
-                  stroke="#2563eb" 
+                  stroke="#10b981" 
                   strokeWidth={4} 
                   fill="url(#glow)" 
                   animationDuration={1500}
@@ -518,41 +529,41 @@ function Dashboard({ state, setState, onReset }: {
 
         <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
           <div className="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
-            <h3 className="text-xs font-black uppercase text-slate-400">Activity History</h3>
-            <History className="w-4 h-4 text-slate-300" />
+            <h3 className="text-xs font-black uppercase text-slate-400">Trade Execution Log</h3>
+            <BadgeDollarSign className="w-4 h-4 text-slate-300" />
           </div>
           
           {/* Mobile Card View */}
           <div className="block sm:hidden divide-y divide-slate-100">
             {history.length === 0 ? (
               <div className="px-6 py-12 text-center text-slate-400 text-xs font-medium italic">
-                Recording will appear here once you start.
+                Execution history will appear here.
               </div>
             ) : (
               [...derived.historyItems].reverse().map(item => (
                 <div key={item.eventNumber} className="p-4 space-y-3">
                   <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-black text-slate-400 uppercase">Event #{item.eventNumber}</span>
+                    <span className="text-[10px] font-black text-slate-400 uppercase">Trade #{item.eventNumber}</span>
                     <div className={cn(
                       "px-2 py-0.5 rounded-full text-[9px] font-black uppercase",
                       item.outcome === 'W' ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
                     )}>
-                      {item.outcome === 'W' ? "Win" : "Loss"}
+                      {item.outcome === 'W' ? "Profit" : "Loss"}
                     </div>
                   </div>
                   <div className="flex justify-between items-end">
                     <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase leading-none mb-1">Staked</p>
-                      <p className="text-sm font-black text-slate-900">€{item.stake.toFixed(2)}</p>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase leading-none mb-1">Position</p>
+                      <p className="text-sm font-black text-slate-900">${item.stake.toFixed(2)}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase leading-none mb-1">New Balance</p>
-                      <div className="text-sm font-black text-slate-900">€{item.bankrollAfter.toFixed(2)}</div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase leading-none mb-1">Equity</p>
+                      <div className="text-sm font-black text-slate-900">${item.bankrollAfter.toFixed(2)}</div>
                       <div className={cn(
                         "text-[9px] font-bold",
                         item.outcome === 'W' ? "text-emerald-500" : "text-rose-500"
                       )}>
-                        {item.outcome === 'W' ? '+' : '-'}€{(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
+                        {item.outcome === 'W' ? '+' : '-'}${(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
                       </div>
                     </div>
                   </div>
@@ -566,32 +577,32 @@ function Dashboard({ state, setState, onReset }: {
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-slate-50 bg-slate-50/50 text-nowrap">
-                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Event</th>
+                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Trade</th>
                   <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Status</th>
-                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Staked</th>
-                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Balance</th>
+                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Position</th>
+                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Equity</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50">
                 {[...derived.historyItems].reverse().map(item => (
                   <tr key={item.eventNumber} className="hover:bg-slate-50 transition-colors group">
-                    <td className="px-6 py-4 text-xs font-bold text-slate-500">#{item.eventNumber}</td>
+                    <td className="px-6 py-4 text-xs font-bold text-slate-500">T#{item.eventNumber}</td>
                     <td className="px-6 py-4">
                       <div className={cn(
                         "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase",
                         item.outcome === 'W' ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"
                       )}>
-                        {item.outcome === 'W' ? "Winning" : "Losing"}
+                        {item.outcome === 'W' ? "Profit" : "Loss"}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-xs font-black text-slate-900">€{item.stake.toFixed(2)}</td>
+                    <td className="px-6 py-4 text-xs font-black text-slate-900">${item.stake.toFixed(2)}</td>
                     <td className="px-6 py-4">
-                      <div className="text-xs font-black text-slate-900 tabular-nums">€{item.bankrollAfter.toFixed(2)}</div>
+                      <div className="text-xs font-black text-slate-900 tabular-nums">${item.bankrollAfter.toFixed(2)}</div>
                       <div className={cn(
                         "text-[9px] font-bold tabular-nums",
                         item.outcome === 'W' ? "text-emerald-500" : "text-rose-500"
                       )}>
-                        {item.outcome === 'W' ? '+' : '-'}€{(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
+                        {item.outcome === 'W' ? '+' : '-'}${(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
                       </div>
                     </td>
                   </tr>
