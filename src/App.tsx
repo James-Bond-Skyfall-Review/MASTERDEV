@@ -177,8 +177,8 @@ export default function App() {
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
             <div className="cursor-pointer">
-              <h1 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 leading-none">MasaTrade</h1>
-              <p className="text-[10px] uppercase tracking-widest font-black text-slate-400 mt-1 hidden sm:block">Financial Edition</p>
+              <h1 className="text-base sm:text-xl font-black tracking-tighter text-slate-900 leading-none">MasaTrade</h1>
+              <p className="text-[10px] uppercase tracking-[0.2em] font-black text-slate-400 mt-1 hidden sm:block">Financial Edition</p>
             </div>
           </div>
           
@@ -275,8 +275,8 @@ const SetupView: React.FC<SetupViewProps> = ({ onStart, initialValues }) => {
       className="max-w-xl mx-auto space-y-6"
     >
       <div className="text-center space-y-2 mb-8">
-        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Portfolio Strategy</h2>
-        <p className="text-slate-500 font-medium">Algorithmic position sizing for consistent growth.</p>
+        <h2 className="text-4xl font-black text-slate-900 tracking-tighter">Portfolio Strategy</h2>
+        <p className="text-sm text-slate-500 font-medium tracking-tight">Algorithmic position sizing for consistent growth.</p>
       </div>
 
       <div className="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-8 space-y-8">
@@ -315,13 +315,13 @@ const SetupView: React.FC<SetupViewProps> = ({ onStart, initialValues }) => {
           </div>
         )}
 
-        <div className="bg-emerald-50 rounded-2xl p-4 sm:p-6 border border-emerald-100 flex flex-col items-center text-center">
-          <p className="text-[10px] uppercase tracking-widest font-black text-emerald-600 mb-2">Portfolio Target</p>
-          <div className="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums leading-none">
+        <div className="bg-emerald-50 rounded-2xl p-6 sm:p-8 border border-emerald-100 flex flex-col items-center text-center">
+          <p className="text-[10px] uppercase tracking-[0.2em] font-black text-emerald-600 mb-2">Portfolio Target</p>
+          <div className="text-4xl sm:text-5xl font-black text-emerald-700 tabular-nums leading-none tracking-tighter">
             €{target.toFixed(2)}
           </div>
           <div className={cn(
-            "mt-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wide",
+            "mt-4 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest",
             yieldPct > 0 ? "bg-emerald-200 text-emerald-800" : "bg-slate-200 text-slate-600"
           )}>
             {yieldPct > 0 ? "+" : ""}{yieldPct.toFixed(1)}% GROWTH FORECAST
@@ -433,17 +433,17 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
               </div>
             </div>
 
-            <div className="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 italic">
-              <span className="text-5xl font-black text-slate-900 tabular-nums">
+            <div className="text-center py-6 bg-slate-50/50 rounded-2xl border border-slate-100">
+              <span className="text-6xl font-black text-slate-900 tabular-nums tracking-tighter leading-none block">
                 {isComplete ? (nextStake === 0 ? "GOAL" : "STOP") : `€${nextStake.toFixed(2)}`}
               </span>
               {!isComplete && (
-                <div className="mt-1 flex items-center justify-center gap-1.5 text-blue-600">
-                  <div className="h-px w-3 bg-blue-100" />
-                  <span className="text-[9px] font-black uppercase tracking-widest leading-none">
+                <div className="mt-3 flex items-center justify-center gap-2 text-blue-600">
+                  <div className="h-px w-4 bg-blue-100" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] leading-none">
                     Half Size: €{(nextStake / 2).toFixed(2)}
                   </span>
-                  <div className="h-px w-3 bg-blue-100" />
+                  <div className="h-px w-4 bg-blue-100" />
                 </div>
               )}
             </div>
@@ -632,11 +632,11 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-slate-50 bg-slate-50/50 text-nowrap">
-                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Trade</th>
-                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Status</th>
-                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Position</th>
-                  <th className="px-6 py-3 text-[10px] font-black uppercase text-slate-400 whitespace-nowrap">Equity</th>
+                <tr className="border-b border-slate-100 bg-slate-50/50 text-nowrap">
+                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap">Trade</th>
+                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap">Status</th>
+                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap">Position</th>
+                  <th className="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] whitespace-nowrap">Equity</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-50">
@@ -683,8 +683,8 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
 
 function InputGroup({ label, value, onChange, icon: Icon, step = "1" }: { label: string; value: number; onChange: (v: string) => void; icon: any; step?: string }) {
   return (
-    <div className="space-y-2">
-      <label className="text-[10px] uppercase font-black text-slate-400 tracking-widest flex items-center gap-2">
+    <div className="space-y-2.5">
+      <label className="text-[10px] uppercase font-black text-slate-400 tracking-[0.2em] flex items-center gap-2 mb-1">
         <Icon className="w-3 h-3" />
         {label}
       </label>
@@ -693,7 +693,7 @@ function InputGroup({ label, value, onChange, icon: Icon, step = "1" }: { label:
         step={step}
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all font-black text-slate-900 tabular-nums"
+        className="w-full px-5 py-4 bg-slate-50/50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all font-black text-slate-900 tabular-nums text-lg"
       />
     </div>
   );
@@ -701,9 +701,9 @@ function InputGroup({ label, value, onChange, icon: Icon, step = "1" }: { label:
 
 function StatRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="flex justify-between items-center">
-      <span className="text-xs font-bold text-slate-400">{label}</span>
-      <span className="text-xs font-black text-slate-700 font-mono tracking-tight">{value}</span>
+    <div className="flex justify-between items-center py-0.5">
+      <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">{label}</span>
+      <span className="text-xs font-black text-slate-800 tabular-nums tracking-tight">{value}</span>
     </div>
   );
 }
@@ -731,9 +731,9 @@ function BentoStat({ label, value, sub, icon: Icon, trend }: { label: string; va
   return (
     <div className="bg-white rounded-3xl border border-slate-200 p-6 flex items-center justify-between shadow-sm relative overflow-hidden group">
       <div className="relative z-10">
-        <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest mb-1">{label}</p>
-        <p className="text-2xl font-black text-slate-900 tracking-tight">{value}</p>
-        {sub && <p className="text-[10px] font-bold text-slate-500 mt-1 uppercase tracking-tight">{sub}</p>}
+        <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.15em] mb-1">{label}</p>
+        <p className="text-3xl font-black text-slate-900 tracking-tighter">{value}</p>
+        {sub && <p className="text-[10px] font-black text-slate-500/70 mt-1 uppercase tracking-tight">{sub}</p>}
       </div>
       <div className={cn(
         "p-3 rounded-2xl transition-colors",
