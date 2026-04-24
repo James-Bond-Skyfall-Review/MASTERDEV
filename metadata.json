@@ -1,6 +1,6 @@
 {
-  "name": "MasaMoney Master",
-  "description": "Professional Masaniello money management system for structured betting and investment strategies.",
+  "name": "MasaMaster",
+  "description": "Professional capital management system for structured portfolio growth and risk optimization.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["Money Management", "Real-time Statistics", "Predictive Yields"]
+  "majorCapabilities": ["Capital Management", "Portfolio Statistics", "Strategic Yields"]
 }

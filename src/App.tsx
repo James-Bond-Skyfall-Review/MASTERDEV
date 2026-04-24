@@ -23,7 +23,8 @@ import {
   LineChart as LineChartIcon,
   BadgeDollarSign,
   Briefcase,
-  CandlestickChart
+  CandlestickChart,
+  ShieldCheck
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
@@ -37,11 +38,13 @@ import {
   AreaChart,
   Area
 } from 'recharts';
+import Markdown from 'react-markdown';
 import { cn } from './lib/masaLogic';
 import { 
   calculateNextStake, 
   calculateTarget 
 } from './lib/masaLogic';
+import { PRIVACY_POLICY, TERMS_OF_SERVICE, ABOUT_MASANIELLO } from './constants';
 
 // --- Types ---
 
@@ -71,6 +74,7 @@ export default function App() {
 
   const [setupMode, setSetupMode] = useState(!state);
   const [showConfirmReset, setShowConfirmReset] = useState(false);
+  const [activeContent, setActiveContent] = useState<'policy' | 'terms' | 'about' | null>(null);
 
   useEffect(() => {
     if (state) {
@@ -132,6 +136,39 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      {/* Content Modal Overlay */}
+      <AnimatePresence>
+        {activeContent && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4"
+          >
+            <motion.div 
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 20, opacity: 0 }}
+              className="bg-white rounded-[32px] p-6 sm:p-10 max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl border border-slate-200"
+            >
+              <div className="markdown-body prose prose-slate prose-sm max-w-none">
+                <Markdown>
+                  {activeContent === 'policy' ? PRIVACY_POLICY : 
+                   activeContent === 'terms' ? TERMS_OF_SERVICE : 
+                   ABOUT_MASANIELLO}
+                </Markdown>
+              </div>
+              <button 
+                onClick={() => setActiveContent(null)}
+                className="mt-8 w-full py-4 bg-slate-900 text-white rounded-2xl font-black text-sm transition-all hover:bg-blue-600"
+              >
+                Close
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Dynamic Header */}
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -174,11 +211,21 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      <footer className="py-12 px-4 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full shadow-sm text-xs font-semibold text-slate-400">
-          <Info className="w-3.5 h-3.5" />
-          Advanced Probabilistic Bankroll Management
+      <footer className="py-12 px-4 space-y-8 bg-white border-t border-slate-100 flex flex-col items-center">
+        <div className="flex flex-wrap justify-center gap-6 text-[10px] font-black uppercase tracking-widest text-slate-400">
+          <button onClick={() => setActiveContent('about')} className="hover:text-blue-600 transition-colors">Methodology</button>
+          <button onClick={() => setActiveContent('policy')} className="hover:text-blue-600 transition-colors">Privacy Policy</button>
+          <button onClick={() => setActiveContent('terms')} className="hover:text-blue-600 transition-colors">Terms of Service</button>
         </div>
+
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200 rounded-full shadow-sm text-[10px] font-black text-slate-400 uppercase tracking-widest">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
+          Probabilistic Bankroll Compliance Engine
+        </div>
+
+        <p className="max-w-md text-center text-[10px] leading-relaxed text-slate-400 font-bold uppercase">
+          Disclaimer: This application is a mathematical tool only. We do not provide financial advice. Gamble responsibly or consult a financial professional.
+        </p>
       </footer>
     </div>
   );
@@ -269,15 +316,15 @@ const SetupView: React.FC<SetupViewProps> = ({ onStart, initialValues }) => {
         )}
 
         <div className="bg-emerald-50 rounded-2xl p-4 sm:p-6 border border-emerald-100 flex flex-col items-center text-center">
-          <p className="text-[10px] uppercase tracking-widest font-black text-emerald-600 mb-2">Strategy Target</p>
+          <p className="text-[10px] uppercase tracking-widest font-black text-emerald-600 mb-2">Portfolio Target</p>
           <div className="text-3xl sm:text-4xl font-black text-emerald-700 tabular-nums leading-none">
-            ${target.toFixed(2)}
+            €{target.toFixed(2)}
           </div>
           <div className={cn(
             "mt-3 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wide",
             yieldPct > 0 ? "bg-emerald-200 text-emerald-800" : "bg-slate-200 text-slate-600"
           )}>
-            {yieldPct > 0 ? "+" : ""}{yieldPct.toFixed(1)}% ROI FORECAST
+            {yieldPct > 0 ? "+" : ""}{yieldPct.toFixed(1)}% GROWTH FORECAST
           </div>
         </div>
 
@@ -380,16 +427,25 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
 
           <div className="relative space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="text-sm font-black uppercase text-slate-400 tracking-tighter">Position Size</h3>
+              <h3 className="text-sm font-black uppercase text-slate-400 tracking-tighter">Current Allocation</h3>
               <div className="px-2 py-1 bg-emerald-50 rounded-lg text-[10px] font-black text-emerald-700 border border-emerald-100">
-                MULTIPLIER {odds.toFixed(2)}x
+                RATIO {odds.toFixed(2)}x
               </div>
             </div>
 
-            <div className="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100">
+            <div className="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 italic">
               <span className="text-5xl font-black text-slate-900 tabular-nums">
-                {isComplete ? (nextStake === 0 ? "GOAL" : "STOP") : `$${nextStake.toFixed(2)}`}
+                {isComplete ? (nextStake === 0 ? "GOAL" : "STOP") : `€${nextStake.toFixed(2)}`}
               </span>
+              {!isComplete && (
+                <div className="mt-1 flex items-center justify-center gap-1.5 text-blue-600">
+                  <div className="h-px w-3 bg-blue-100" />
+                  <span className="text-[9px] font-black uppercase tracking-widest leading-none">
+                    Half Size: €{(nextStake / 2).toFixed(2)}
+                  </span>
+                  <div className="h-px w-3 bg-blue-100" />
+                </div>
+              )}
             </div>
 
             {!isComplete ? (
@@ -457,14 +513,14 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <BentoStat 
             label="Current Portfolio" 
-            value={`$${derived.currentBankroll.toFixed(2)}`} 
-            sub={`Goal: $${targetValue.toFixed(2)}`}
+            value={`€${derived.currentBankroll.toFixed(2)}`} 
+            sub={`Goal: €${targetValue.toFixed(2)}`}
             icon={Briefcase} 
           />
           <BentoStat 
             label="Portfolio Change" 
-            value={`$${(derived.currentBankroll - initialCapital).toFixed(2)}`} 
-            sub={`Net ROI: ${(((derived.currentBankroll/initialCapital)-1)*100).toFixed(1)}%`}
+            value={`€${(derived.currentBankroll - initialCapital).toFixed(2)}`} 
+            sub={`Growth: ${(((derived.currentBankroll/initialCapital)-1)*100).toFixed(1)}%`}
             icon={BarChart3}
             trend={derived.currentBankroll >= initialCapital ? 'up' : 'down'}
           />
@@ -498,7 +554,7 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
                   fontWeight="bold"
                   axisLine={false}
                   tickLine={false}
-                  tickFormatter={v => `$${Math.round(v)}`}
+                  tickFormatter={v => `€${Math.round(v)}`}
                 />
                 <Tooltip 
                   cursor={{ stroke: '#cbd5e1', strokeWidth: 1 }}
@@ -506,8 +562,8 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
                     if (active && payload && payload.length) {
                       return (
                         <div className="bg-white border border-slate-200 shadow-xl rounded-xl p-3">
-                          <p className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Equity @ Trade {payload[0].payload.x}</p>
-                          <p className="text-lg font-black text-slate-900">${Number(payload[0].value).toFixed(2)}</p>
+                          <p className="text-[10px] font-black text-slate-400 mb-1 uppercase tracking-widest">Equity @ Update {payload[0].payload.x}</p>
+                          <p className="text-lg font-black text-slate-900">€{Number(payload[0].value).toFixed(2)}</p>
                         </div>
                       );
                     }
@@ -554,16 +610,16 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
                   <div className="flex justify-between items-end">
                     <div>
                       <p className="text-[10px] font-bold text-slate-400 uppercase leading-none mb-1">Position</p>
-                      <p className="text-sm font-black text-slate-900">${item.stake.toFixed(2)}</p>
+                      <p className="text-sm font-black text-slate-900">€{item.stake.toFixed(2)}</p>
                     </div>
                     <div className="text-right">
                       <p className="text-[10px] font-bold text-slate-400 uppercase leading-none mb-1">Equity</p>
-                      <div className="text-sm font-black text-slate-900">${item.bankrollAfter.toFixed(2)}</div>
+                      <div className="text-sm font-black text-slate-900">€{item.bankrollAfter.toFixed(2)}</div>
                       <div className={cn(
                         "text-[9px] font-bold",
                         item.outcome === 'W' ? "text-emerald-500" : "text-rose-500"
                       )}>
-                        {item.outcome === 'W' ? '+' : '-'}${(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
+                        {item.outcome === 'W' ? '+' : '-'}€{(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
                       </div>
                     </div>
                   </div>
@@ -595,14 +651,14 @@ const Dashboard: React.FC<DashboardProps> = ({ state, setState, onReset }) => {
                         {item.outcome === 'W' ? "Profit" : "Loss"}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-xs font-black text-slate-900">${item.stake.toFixed(2)}</td>
+                    <td className="px-6 py-4 text-xs font-black text-slate-900">€{item.stake.toFixed(2)}</td>
                     <td className="px-6 py-4">
-                      <div className="text-xs font-black text-slate-900 tabular-nums">${item.bankrollAfter.toFixed(2)}</div>
+                      <div className="text-xs font-black text-slate-900 tabular-nums">€{item.bankrollAfter.toFixed(2)}</div>
                       <div className={cn(
                         "text-[9px] font-bold tabular-nums",
                         item.outcome === 'W' ? "text-emerald-500" : "text-rose-500"
                       )}>
-                        {item.outcome === 'W' ? '+' : '-'}${(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
+                        {item.outcome === 'W' ? '+' : '-'}€{(item.outcome === 'W' ? item.stake*(odds-1) : item.stake).toFixed(2)}
                       </div>
                     </td>
                   </tr>
